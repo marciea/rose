@@ -1,5 +1,13 @@
 >My homelab for learning networking, cybersecurity and infrastructure, with a bit of light self-hosting on the side. This repo is where I plan it, make notes of any ideas that may arise while configuring.
 
+<p align ="center">
+  <img " src="https://github.com/marciea/rose/blob/main/images/bud.svg?raw=true">
+</p>
+
+>[!important]
+> This little creature is bud.
+
+
 >[!note]
 >I sometimes use the terms lab and rose interchangeably but they both are referring to the same homelab network.
 ## Node roles
