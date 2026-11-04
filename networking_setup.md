@@ -40,7 +40,7 @@
 
 # Rose Network
 
-  
+>192.168.20.0/24
 
 ## Rose network categories
 
