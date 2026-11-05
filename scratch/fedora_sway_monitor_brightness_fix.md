@@ -37,7 +37,7 @@ ddcutil setvcp 10 + 10
 ### 4. Set Up the Keybindings in Sway
 Because the `Fn` key is a hardware-level modifier handled by my keyboard's internal controller, it doesn't send a standalone "Fn key" signal to Wayland. I checked what it outputs using the `wev` tool in a terminal. 
 
-If pressing `Fn + F1` outputs a standard `F1` keystroke, I can bind it directly. However, to prevent overriding hardwired multimedia keys or creating layout conflicts, pairing it with the system modifier key (`$mod`, usually the Windows key) is the cleanest route.
+If pressing `Fn + F1` outputs a standard `F1` keystroke, I can bind it directly. However, to prevent overriding hardwired multimedia keys or creating layout conflicts, pairing it with the system modifier key (`$mod`, usually the Windows key or opt on Mac layout keyboards) is the cleanest route IMO but YMMV.
 
 I added these lines to my `~/.config/sway/config` file to handle the adjustments:
 ```text
@@ -45,11 +45,8 @@ I added these lines to my `~/.config/sway/config` file to handle the adjustments
 bindsym --locked \$mod+F1 exec ddcutil setvcp 10 - 10
 bindsym --locked \$mod+F2 exec ddcutil setvcp 10 + 10
 ```
-*Note: The `--locked` flag ensures Sway passes these commands through even if the screen locker is active.*
 
-Finally, I updated the environment to register the new hotkeys without starting a new session:
-```bash
-swaymsg reload
-# alternatively just use your reload hotkey which is probably just mod-shift-c
-```
+>[!note]
+>The `--locked` flag ensures Sway passes these commands through even if the screen locker is active.*
 
+Finally just reload the sway session using your set hotkeys.

@@ -1,6 +1,6 @@
-## Hosts (by network)
+# Hosts (by network)
 
-### Rose
+## Rose
 
 | Hostname | Hardware                     | CPU                    | RAM                                       | Drives                                         | Ethernet                    | Physical Address  | Network (IP) Address |
 | -------- | ---------------------------- | ---------------------- | ----------------------------------------- | ---------------------------------------------- | --------------------------- | ----------------- | -------------------- |
@@ -9,7 +9,7 @@
 | Oceans   | ThinkCentre 720s (SFF)       | i5-8400 (6C/6T)        | 16 GB (2x8 DIMM)                          | WD SN530 512 GB NVMe, 2x Hitachi 500 GB        | Not recorded                | 00:D8:61:68:7D:32 | .22                  |
 | Doldrums | Acer Aspire TC-885           | i3-8100 (4C/4T)        | 8 GB (1x8 DIMM, single channel)           | WD SN530 256 GB NVMe, 2x Seagate 500 GB        | Not recorded                | 94:C6:91:96:B9:55 | .23                  |
 
-### Home
+## Home
 
 | Hostname    | Hardware                     | CPU                     | RAM                                       | Drives                                                                                            | Ethernet                           | Physical Address  | Network (IP) Address |
 | ----------- | ---------------------------- | ----------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------- | -------------------- |
@@ -28,9 +28,8 @@
 | --------------------- | ------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Verizon CR1000B       | ISP router, household DHCP/DNS/Wi-Fi | No VLANs. Static routes are supported                              | In use                                                              | Stays as the household router. The household must never depend on lab hardware                                                                                    |
 | TP-Link TL-SG108E     | Managed (Easy Smart) 8-port switch   | 802.1Q VLANs, layer 2 only. It can't route or filter between VLANs | In use (nothing configured but all hardware devices are plugged in) | VLAN trunk and access switch for the lab                                                                                                                          |
-| TP-Link TL-SG105      | Unmanaged 5-port switch              | No VLANs                                                           | Spare                                                               | Undecided but most likely as a means of a backup (although would require me to disable VLANs completely)                                                          |
-| ASUS RT-AX55          | Older Wi-Fi router                   | Works                                                              | Spare                                                               | Undecided but most likely retired as family will not want to sub in this old router, need to see if there are anyways to repurpose this specific model of router. |
-| Opnsense on Cork-tree | Firewall and router for the lab      | One Ethernet port                                                  | Planned, not built                                                  | See networking_setup.md                                                                                                                                        |
+| TP-Link TL-SG105      | Unmanaged 5-port switch              | No VLANs                                                           | Spare                                                               | Undecided but most likely as a means of a backup (although would require me to disable VLANs completely so, nuclear option IG.)                                                          |
+| Opnsense on Kisses | Firewall and router for the lab      | One Ethernet port                                                  | Planned, not built                                                  | See networking_setup.md                                                                                                                                        |
 
 ### Current network cabling
 ![Current network cabling](https://github.com/marciea/rose/blob/main/images/cabling_topo.png?raw=true)

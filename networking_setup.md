@@ -18,6 +18,7 @@
 |Network (IP) Address|Hostname|Hardware|
 |---|---|---|
 |.2|Bulletproof|Lenovo Ideapad 100s|
+|.4|Kisses|ThinkCentre M710q Tiny|
 |.10|Halos|MacBook Pro 16" (M1 Max)|
 |.11|Venom|Custom PC|
 
@@ -37,6 +38,8 @@
         
 
 > More complex isolation will likely be introduced if my intentions for this home lab necessitate it (e.g. malware analysis).
+
+---
 
 # Rose Network
 
@@ -73,7 +76,7 @@
 
 ### Hardware
 
-- i5-7400T, 4 GB RAM, WD SN720 256 GB NVMe.
+- i5-7400T, 12 GB RAM, WD SN720 256 GB NVMe.
     
 - One Ethernet port, an Intel I219-V. The M.2 2230 Wi-Fi slot is there and the rear punch-outs are present.
     
@@ -93,9 +96,6 @@
 ### "Risks" and "Open items" for OPNsense node
 
 - **One NIC means router on a stick.** WAN and the tagged lab VLANs share one cable to the TL-SG108E, so the switch's VLAN settings become part of the security boundary. Every switch change needs a test, and no lab VLAN should reach the switch's management page.
-    
-- **4 GB of RAM** is plenty for routing. If I add Suricata or other packages, I need to recheck, but more than likely it will be a no-go on that end.
-    
 
 ### Extra notes
 
