@@ -1,5 +1,7 @@
+# External monitor brightness on Fedora Sway (DDC/CI)
+
 ## Background
->I needed a way to control my external desktop monitor's brightness directly from my Sway Fedora Spin , using Fn keys (F1/F2). Because I am on a desktop rather than a laptop `brightnessctl` or `light` won't work because they rely on laptop-specific kernel backlight drivers, this is the default that comes with the Fedora Sway spin so I can't rely on it. Instead, desktop monitors require the DDC/CI protocol to change physical hardware settings over display cables (HDMI/DisplayPort) (urgh).
+>I needed a way to control my external desktop monitor's brightness directly from my Sway Fedora Spin , using Fn keys (F1/F2). Because I am on a desktop rather than a laptop `brightnessctl` or `light` won't work because they rely on laptop-specific kernel backlight drivers, this is the default that comes with the Fedora Sway spin so I can't rely on it. Instead, desktop monitors require the DDC/CI protocol to change physical hardware settings over display cables (HDMI/DisplayPort) (urgh, switched back to Windows anyway because I could not be bothered with the instability of remoting into a Sway machine, although I probably could've just switched over to something like KDE, I'd rather have a strong Windows machine, and virtualize a linux machine than the other way around.)
 
 >Here is the complete walkthrough of how I solved this, including the specific adjustments needed for Fedora's permission model.
 
@@ -42,11 +44,11 @@ If pressing `Fn + F1` outputs a standard `F1` keystroke, I can bind it directly.
 I added these lines to my `~/.config/sway/config` file to handle the adjustments:
 ```text
 # Use Mod + F1 and Mod + F2 to lower and raise external monitor brightness
-bindsym --locked \$mod+F1 exec ddcutil setvcp 10 - 10
-bindsym --locked \$mod+F2 exec ddcutil setvcp 10 + 10
+bindsym --locked $mod+F1 exec ddcutil setvcp 10 - 10
+bindsym --locked $mod+F2 exec ddcutil setvcp 10 + 10
 ```
 
 >[!note]
->The `--locked` flag ensures Sway passes these commands through even if the screen locker is active.*
+>The `--locked` flag ensures Sway passes these commands through even if the screen locker is active.
 
 Finally just reload the sway session using your set hotkeys.

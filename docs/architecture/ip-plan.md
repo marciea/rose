@@ -1,0 +1,68 @@
+![Current logical network topology](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.png?raw=true)
+# Home network
+
+> **192.168.1.0/24**
+
+## DHCP reservation
+
+> This table has ranges for IPs that have been taken out of the automatic DHCP pool.
+
+|Range|Purpose|
+|---|---|
+|`.1`|Router|
+|`.2–.9`|Infrastructure and services|
+|`.10–.19`|Personal devices|
+
+### Allocated
+
+| Network (IP) Address | Nickname      | Hostname                   | Hardware                 |
+| -------------------- | ------------- | -------------------------- | ------------------------ |
+| .2                   | `bulletproof` | `phy-home-srv-ubnt-tsr-01` | Lenovo Ideapad 100s      |
+| .4                   | `kisses`      | `phy-home-srv-fw-01`       | ThinkCentre M710q Tiny   |
+| .10                  | `Halos`       | `Halos`                    | MacBook Pro 16" (M1 Max) |
+| .11                  | `Venom`       | `Venom`                    | Custom PC                |
+
+## Restrictions
+
+> Because my ISP-provided router does not support VLAN creation, as well as the fact that project rose is in its early stages as of 2026-10-26 19:58, there are no layered protections and the network is considerably flatter than it probably ought to be.
+
+### Current protections
+
+- FW rule for blocking LAN → WAN (not internet-restricting)
+    - This is to prevent any management interfaces from being interacted with from the Rose network (e.g. router and switch management page).
+        
+- Separate IoT network
+    - A symptom of activating the 6GHz band, but works great anyway.
+        
+> More complex isolation will likely be introduced if my intentions for this home lab necessitate it (e.g. malware analysis).
+
+---
+
+# Rose Network
+
+>192.168.20.0/24
+
+## Rose network categories
+
+| Address/range | Purpose                                        | Example                                              |
+| ------------- | ---------------------------------------------- | ---------------------------------------------------- |
+| `.1`          | Gateway/firewall                               | OPNsense LAN                                         |
+| `.2–.9`       | Network infrastructure and existing exceptions | Something like a reverse proxy for services if done. |
+| `.10–.19`     | Dedicated administration devices               | Future lab administration workstation                |
+| `.20–.29`     | Hypervisor management                          | Wolves at `.20`; other Proxmox hosts as deployed     |
+| `.30–.39`     | Shared infrastructure services                 | DNS, reverse proxy, remote-access gateway            |
+| `.40–.59`     | Self-hosted applications                       | Forgejo, Wiki.js, dashboards                         |
+| `.60–.79`     | Monitoring and security infrastructure         | Monitoring server, log collector, SIEM               |
+| `.80–.99`     | Temporary builds and benign experiments        | Test Linux VMs                                       |
+| `.100–.199`   | Automatic DHCP pool                            | Ordinary clients and temporary devices               |
+| `.200–.254`   | Unallocated expansion                          | Leave unused initially                               |
+
+### Allocated
+
+| Network (IP) Address | Nickname   | Hostname              | Hardware                     |
+| -------------------- | ---------- | --------------------- | ---------------------------- |
+| .1                   | `kisses`   | `phy-home-srv-fw-01`  | ThinkCentre M710q Tiny       |
+| .20                  | `wolves`   | `phy-home-srv-pve-01` | Bosgame P4 Plus mini PC      |
+| .21                  | `beers`    | `phy-home-srv-pve-02` | ThinkCentre M70q Tiny (11DU) |
+| .22                  | `oceans`   | `phy-home-srv-pve-03` | ThinkCentre 720s (SFF)       |
+| .23                  | `Doldrums` | Doldrums (undecided)  | Acer Aspire TC-885           |
