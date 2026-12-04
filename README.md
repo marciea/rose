@@ -1,10 +1,10 @@
 # Project Rose
+<p align="center">
+  <img src="https://github.com/marciea/rose/blob/main/docs/assets/images/rose.svg?raw=true" alt="Rose pixelart" width="220">
+</p>
 
 > My homelab for learning networking, cybersecurity and infrastructure, with a bit of light self-hosting on the side. This repo is where I plan it, document how it is built, and write up what breaks and how I at least *attempt* to fix it.
 
-<p align="center">
-  <img src="https://github.com/marciea/rose/blob/main/docs/assets/images/bud.svg?raw=true" alt="Bud, the Project Rose mascot" width="220">
-</p>
 
 **Read the docs in a nicer way: [marciea.github.io/rose](https://marciea.github.io/rose/)**
 
