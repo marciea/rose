@@ -61,4 +61,3 @@ What I did:
 
 - [Work log 2026-10-22](https://marciea.github.io/rose/work-log/2026/2026-10-22/) (includes the firewall rule that blocks Rose from the family network)
 - [Network gear](https://marciea.github.io/rose/inventory/network-gear/)
-- [Runbook: lockout after a firewall alias change](https://marciea.github.io/rose/runbooks/opnsense-lockout-bad-firewall-alias/)

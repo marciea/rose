@@ -66,7 +66,6 @@ nav:
       - Publishing these docs: guides/docs-pipeline.md
   - Runbooks:
       - runbooks/index.md
-      - OPNsense lockout after an alias change: runbooks/opnsense-lockout-bad-firewall-alias.md
       - OPNsense GUI unreachable after VLAN cutover: runbooks/opnsense-gui-unreachable-vlan-cutover.md
       - eMMC wear check: runbooks/emmc-wear-check.md
       - Runbook template: runbooks/template.md

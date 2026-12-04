@@ -89,12 +89,11 @@ The VMID encodes the guest type and the last octet of its static IP on the Rose 
 |-|-|-|
 | Service accounts | `svc-<purpose>`, one per purpose | `svc-wol` for the Wake-on-LAN service |
 | Tailscale machine names | Same as the hostname | `phy-home-srv-ubnt-tsr-01` |
-| Firewall aliases | Refer to hosts by their conventional name, and check the address against the IP plan before applying | See the [lockout runbook](https://marciea.github.io/rose/runbooks/opnsense-lockout-bad-firewall-alias/) |
-
+| Firewall aliases | Refer to hosts by their conventional name, and check the address against the IP plan before applying |
 ## Repository conventions
 
 - Files and folders are lowercase kebab-case: `ip-plan.md`, `cabling-topology.png`.
-- Runbooks are named for the system and the symptom(e.g. `opnsense-lockout-bad-firewall-alias.md`.)
+- Runbooks are named for the system and the symptom
 - Decision records are numbered: `0001-opnsense-over-pfsense.md`.
 - Images go in `docs/assets/images/`.
 - Links are absolute. Pages link to the published site (`https://marciea.github.io/rose/...`), and images use GitHub raw URLs so they render both on GitHub and on the site.
