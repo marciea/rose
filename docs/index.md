@@ -3,7 +3,7 @@
 My homelab for learning networking, cybersecurity and infrastructure, with a bit of light self-hosting on the side. This site is where I plan it, document how it is built, and write up what breaks.
 
 <p align="center">
-  <img src="https://github.com/marciea/rose/blob/main/docs/assets/images/bud.svg?raw=true" alt="Bud, the Project Rose mascot" width="220">
+  <img src="./assets/images/rose.svg" alt="Bud, the Project Rose mascot" width="220">
 </p>
 
 > [!important]

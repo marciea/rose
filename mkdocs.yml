@@ -1,28 +1,37 @@
 site_name: Project Rose
-site_description: A homelab for learning networking, cybersecurity and infrastructure
+site_description: A homelab documentation for learning networking, cybersecurity and infrastructure.
+site_author: marciea
 site_url: https://marciea.github.io/rose/
 repo_url: https://github.com/marciea/rose
-repo_name: marciea/rose
+repo_name: View on Github
 
 docs_dir: docs
 
 theme:
   name: material
   palette:
+    # Palette toggle for automatic mode
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    # Palette toggle for light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: blue
-      accent: blue
       toggle:
-        icon: material/weather-night
+        icon: material/brightness-7
         name: Switch to dark mode
+
+    # Palette toggle for dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: blue
-      accent: blue
       toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
+        icon: material/brightness-4
+        name: Switch to system preference
+  logo: ./assets/images/rose.svg
+  favicon: ./assets/images/lone-rose.svg
+
   features:
     - navigation.sections
     - navigation.indexes
@@ -63,7 +72,6 @@ nav:
   - Guides:
       - Tailscale subnet router: guides/tailscale-subnet-router.md
       - Monitor brightness on Fedora Sway: guides/fedora-sway-monitor-brightness.md
-      - Publishing these docs: guides/docs-pipeline.md
   - Runbooks:
       - runbooks/index.md
       - OPNsense GUI unreachable after VLAN cutover: runbooks/opnsense-gui-unreachable-vlan-cutover.md
