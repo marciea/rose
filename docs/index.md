@@ -1,13 +1,11 @@
 # Project Rose
+<p align="center">
+  <img src="./assets/images/rose.svg" alt="rose pixelart" width="220">
+</p>
+
 
 My homelab for learning networking, cybersecurity and infrastructure, with a bit of light self-hosting on the side. This site is where I plan it, document how it is built, and write up what breaks.
 
-<p align="center">
-  <img src="https://github.com/marciea/rose/blob/main/docs/assets/images/bud.svg?raw=true" alt="Bud, the Project Rose mascot" width="220">
-</p>
-
-> [!important]
-> This little creature is bud.
 
 > [!note]
 > I sometimes use the terms lab and rose interchangeably, but they both refer to the same homelab network. I also use [Handy](https://github.com/cjpais/handy) to transcribe the notes I speak while configuring things, so some notes may read a little off. I go back and edit them, but I sometimes miss something here and there.

@@ -1,4 +1,4 @@
-# Firewall (OPNsense on Kisses)
+# Firewall
 OPNsense runs on bare metal, the WAN side sits on the household network, and the lab sits behind it as the LAN.
 
 ## Hardware
