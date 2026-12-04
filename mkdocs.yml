@@ -1,0 +1,88 @@
+site_name: Project Rose
+site_description: A homelab documentation for learning networking, cybersecurity and infrastructure.
+site_author: marciea
+site_url: https://marciea.github.io/rose/
+repo_url: https://github.com/marciea/rose
+repo_name: View on Github
+
+docs_dir: docs
+
+theme:
+  name: material
+  palette:
+    # Palette toggle for automatic mode
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+  logo: ./assets/images/rose.svg
+  favicon: ./assets/images/lone-rose.svg
+
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search
+  - callouts
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Architecture:
+      - IP plan: architecture/ip-plan.md
+      - Remote access: architecture/remote-access.md
+      - DNS and DHCP: architecture/dns-dhcp.md
+      - Firewall: architecture/firewall.md
+  - Inventory:
+      - Hosts: inventory/hosts.md
+      - Network gear: inventory/network-gear.md
+  - Guides:
+      - Tailscale subnet router: guides/tailscale-subnet-router.md
+      - Monitor brightness on Fedora Sway: guides/fedora-sway-monitor-brightness.md
+  - Runbooks:
+      - runbooks/index.md
+      - OPNsense GUI unreachable after VLAN cutover: runbooks/opnsense-gui-unreachable-vlan-cutover.md
+      - eMMC wear check: runbooks/emmc-wear-check.md
+      - Runbook template: runbooks/template.md
+  - Decisions:
+      - decisions/index.md
+      - 0001 OPNsense over pfSense: decisions/0001-opnsense-over-pfsense.md
+      - 0002 Dedicated firewall hardware: decisions/0002-firewall-on-dedicated-hardware.md
+      - 0003 ZFS data pool on Oceans: decisions/0003-zfs-data-pool-on-oceans.md
+  - Standards:
+      - Naming conventions: standards/naming-conventions.md
+  - Work log:
+      - work-log/index.md
