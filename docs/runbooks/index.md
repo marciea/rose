@@ -8,5 +8,7 @@ Step-by-step procedures for problems I have actually hit in the lab, written so 
 | [Check eMMC wear on Bulletproof](https://marciea.github.io/rose/runbooks/emmc-wear-check/)                                        | Maintenance        | Check works; automation not built yet |
 | [Add lab vlan](https://marciea.github.io/rose/runbooks/proxmox-add-lab-vlan/)                                                     | Update/Improvement | Check works, verified                 |
 
+
+
 > [!note]
 > **Draft** means the runbook was written from my work-log notes after the fact. It becomes **verified** once I have followed it step by step and noted the date.
