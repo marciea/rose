@@ -28,7 +28,7 @@
 
 ### Current protections
 
-- FW rule for blocking LAN → WAN (not internet-restricting)
+- FW rule for blocking LAN -> WAN (not internet-restricting)
     - This is to prevent any management interfaces from being interacted with from the Rose network (e.g. router and switch management page).
         
 - Separate IoT network

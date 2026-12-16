@@ -76,6 +76,7 @@ nav:
       - runbooks/index.md
       - OPNsense GUI unreachable after VLAN cutover: runbooks/opnsense-gui-unreachable-vlan-cutover.md
       - eMMC wear check: runbooks/emmc-wear-check.md
+      - Proxmox add lab vlan: runbooks/proxmox-add-lab-vlan.md
       - Runbook template: runbooks/template.md
   - Decisions:
       - decisions/index.md

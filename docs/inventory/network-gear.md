@@ -11,23 +11,24 @@
 
 ![Current network cabling](https://github.com/marciea/rose/blob/main/docs/assets/images/cabling-topology.png?raw=true)
 
-| Switch port | Device | Nickname |
-| --- | --- | --- |
-| 1 | M710q Tiny | Kisses |
-| 2 | Router | n/a |
-| 3 | PC | Venom |
-| 4 | Bosgame P4 Plus Mini | Wolves |
-| 5 | M70q Tiny | Beers |
-| 6 | 720s SFF | Oceans |
-| 7 | Acer TC-885 | Doldrums |
-| 8 | Unused | n/a |
+| Switch port | Device               | Nickname |
+| ----------- | -------------------- | -------- |
+| 1           | M710q Tiny           | Kisses   |
+| 2           | Router               | n/a      |
+| 3           | PC                   | Venom    |
+| 4           | Bosgame P4 Plus Mini | Wolves   |
+| 5           | M70q Tiny            | Beers    |
+| 6           | 720s SFF             | Oceans   |
+| 7           | Acer TC-885          | Doldrums |
+| 8           | Unused               | n/a      |
 
 ## VLANs
 
 | VLAN ID | VLAN name | Member ports | Tagged ports | Untagged ports |
-| --- | --- | --- | --- | --- |
-| 10 | Upstream | 1-3 | 1 | 2-3 |
-| 20 | Rose | 1, 4-8 | 1 | 4-8 |
+| ------- | --------- | ------------ | ------------ | -------------- |
+| 10      | Upstream  | 1-3          | 1            | 2-3            |
+| 20      | Rose      | 1, 4-8       | 1            | 4-8            |
+| 30      | Lab       | 1,4          | 1,4          | N/A            |
 
 
 ## Notes

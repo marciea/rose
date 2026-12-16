@@ -3,7 +3,7 @@
 DNSmasq DNS&DHCP is in use alongside Unbound following the configuration examples [here in the opnsense docs](https://docs.opnsense.org/manual/dnsmasq.html#configuration-examples) but obviously replacing values like the domain for `rose.internal` and the reverse lookup.
 
 >[!quote] Quote from above guide
-*"We will use Unbound as primary DNS server for our clients, and only forward some internal zones to Dnsmasq which manages the hostnames of DHCP registered leases. This requires Dnsmasq to run with a non-standard port other than 53."*
+>*"We will use Unbound as primary DNS server for our clients, and only forward some internal zones to Dnsmasq which manages the hostnames of DHCP registered leases. This requires Dnsmasq to run with a non-standard port other than 53."*
 
 
 Unbound is the DNS resolver my clients use. It handles normal DNS lookups and forwards queries for `rose.internal` to dnsmasq. Dnsmasq provides DNS and DHCP, and answers those internal queries using its configured host records and DHCP information. For example, to reach Wiki.js by name, I need a dnsmasq record or DHCP-associated name that maps `wiki.rose.internal` to the Wiki.js server’s IP address. Once that record is in place and my client is using Unbound for DNS, I can browse to `wiki.rose.internal`. The forwarding rule directs the query to dnsmasq; it does not create the `wiki` record on its own.

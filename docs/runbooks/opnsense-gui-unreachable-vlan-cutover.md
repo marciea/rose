@@ -1,12 +1,12 @@
 # Runbook: OPNsense GUI unreachable after the VLAN cutover
 
-| | |
-|-|-|
-| **Status** | Verified, written from the [2026-10-22 work log](https://marciea.github.io/rose/work-log/2026/2026-10-22/) |
-| **Last occurred** | 2026-10-22 |
-| **Last tested** | Not yet |
-| **Applies to** | OPNsense on Kisses (single NIC, router on a stick), TP-Link TL-SG108E |
-| **Severity** | High while it lasts: no way to configure the firewall |
+|                   |                                                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Status**        | Verified, written from the [2026-10-22 work log](https://marciea.github.io/rose/work-log/2026/2026-10-22/) |
+| **Last occurred** | 2026-10-22                                                                                                 |
+| **Last tested**   | Not yet                                                                                                    |
+| **Applies to**    | OPNsense on the M710q Tiny (`phy-home-srv-fw-01`), TP-Link TL-SG108E                                       |
+| **Severity**      | High while it lasts: no way to configure the firewall                                                      |
 
 ## Symptoms
 
