@@ -8,7 +8,7 @@
 | **Applies to**    | OPNsense on the M710q Tiny (`phy-home-srv-fw-01`), TP-Link TL-SG108E                                       |
 | **Severity**      | High while it lasts: no way to configure the firewall                                                      |
 
-## Symptoms
+## Symptoms / Context
 
 - The OPNsense GUI is not reachable on the path it should be.
 - A direct Ethernet cable from a computer to Kisses shows `no carrier` and no link lights. Both devices link up fine when each is plugged into the switch instead.

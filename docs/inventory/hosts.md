@@ -12,6 +12,7 @@ Network: `192.168.20.0/24`. See the [IP plan](https://marciea.github.io/rose/arc
 | Wolves   | `phy-home-srv-pve-01` | Bosgame P4 Plus mini PC      | Ryzen 7 5825U (8C/16T) | 32 GB (2x16 SODIMM, full)                 | Kingston 1 TB NVMe                             | 2 (2.5 GbE reported), Wi-Fi | .20 |
 | Beers    | `phy-home-srv-pve-02` | ThinkCentre M70q Tiny (11DU) | i5-10400T (6C/12T)     | 24 GB (1x16, 1x8 SODIMM, full; 2400 MT/s) | Samsung 1 TB NVMe, Intel S3500 300 GB SATA SSD | Not recorded                | .21 |
 | Oceans   | `phy-home-srv-pve-03` | ThinkCentre 720s (SFF)       | i5-8400 (6C/6T)        | 16 GB (2x8 DIMM)                          | WD SN530 512 GB NVMe, 2x Hitachi 500 GB        | Not recorded                | .22 |
+
 ## Home
 
 Network: `192.168.1.0/24`.

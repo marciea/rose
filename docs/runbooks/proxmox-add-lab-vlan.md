@@ -5,6 +5,8 @@
 | **Status**      | Verified                                                                                                                              |
 | **Last tested** | 2026-12-15                                                                                                                            |
 | **Applies to**  | OPNsense on the M710q Tiny (`phy-home-srv-fw-01`), the managed switch, and Proxmox on the Bosgame P4 Plus (`phy-home-srv-pve-01`)<br> |
+## Context
+Can be found [here](https://marciea.github.io/rose/decisions/0005-new-prospects-in-de)
 
 ## Impact
 

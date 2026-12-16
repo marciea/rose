@@ -83,6 +83,8 @@ nav:
       - 0001 OPNsense over pfSense: decisions/0001-opnsense-over-pfsense.md
       - 0002 Dedicated firewall hardware: decisions/0002-firewall-on-dedicated-hardware.md
       - 0003 ZFS data pool on Oceans: decisions/0003-zfs-data-pool-on-oceans.md
+      - 0004 Writing Style: decisions/0004-writing-style.md
+      - 0005 New prospects in DE: decisions/0005-new-prospects-in-de.md
   - Standards:
       - Naming conventions: standards/naming-conventions.md
   - Work log:
