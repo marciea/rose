@@ -45,7 +45,7 @@ plugins:
   - search
   - callouts
   - blog:
-      blog_dir: blog
+      blog_dir: work-log
       blog_toc: true
       post_date_format: full
       archive: false
@@ -93,4 +93,4 @@ nav:
   - Standards:
       - Naming conventions: standards/naming-conventions.md
   - Work-log:
-      - blog/index.md
+      - work-log/index.md
