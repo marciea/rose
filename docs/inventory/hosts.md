@@ -1,6 +1,7 @@
 # Hosts
 
-Machines are listed by nickname with the target name from the [naming conventions](https://marciea.github.io/rose/standards/naming-conventions/). 
+>[!Note]
+>To make it clear, *guest* hosts will not be placed here, only physical hosts will, for a more extensive look at the configured hosts check [ip-plan](https://marciea.github.io/rose/architecture/ip-plan/).
 
 ## Rose
 

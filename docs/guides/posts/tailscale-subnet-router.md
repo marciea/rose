@@ -1,10 +1,23 @@
-# Routing my Tailscale traffic into the Rose lab
+---
+authors: 
+  - marciea
+date: 2026-10-22
+---
 
+# Routing Tailscale traffic to another VLAN
+<!-- more -->
+
+## Environment
+
+**Operating System**: Ubuntu 26.04.01 LTS
+
+**Host**: `phy-home-srv-ubnt-tsr-01`
+## Background
 I have an existing Tailscale device on the home network that previously also functioned as a subnet router, but because my network was flat, it was much easier to just advertise the hosts I wanted to remotely access.
 
 Bulletproof had previously served as a subnet router. After the OPNsense migration, I needed to give it a route to the lab through OPNsense before it could forward Tailscale traffic there.
 
-## Layout
+### Layout
 
 ```mermaid
 flowchart LR
@@ -15,15 +28,13 @@ flowchart LR
     Lab --> Host["Example lab host (Beers)<br/>192.168.20.21"]
 ```
 
+## Setup
 I checked bulletproof’s addresses and routing table:
 
 ```shell
 ip -4 addr show
 ip route
-cat /etc/os-release
 ```
-
-It was running Ubuntu 26.04.1 LTS, with:
 
 |Interface|Address|Purpose|
 |-|-|-|
@@ -31,16 +42,22 @@ It was running Ubuntu 26.04.1 LTS, with:
 | `tailscale0` | \<redacted>      | Tailscale    |
 
 Its routing table had a default route through `192.168.1.1`, but no specific route for `192.168.20.0/24`.
-## Adding the route
+## Adding the route / testing
 
-The command for adding the route immediately but **temporarily** was:
->[!note]
->Be sure to replace the IPs seen here with what may be applicable to you, in order to fully understand which IPs to place where, check [my network diagram](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.png?raw=true) and see how you should configure your devices. This is mostly done as a relatively easily reversible test, to be sure that this setup works.
+The command for adding the route immediately but **temporarily** (for testing!) was:
+>[!important]
+>Be sure to replace the IPs seen here with what may be applicable to you, in order to fully understand which IPs to place where, check [my network diagram](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.png?raw=true) and see how you should configure your devices. 
+
 ```shell
 sudo ip route replace 192.168.20.0/24 via 192.168.1.4 dev wlp2s0
 ```
 
-This directs lab traffic to OPNsense’s family-side address. The more specific `/24` route takes precedence over the default route for those destinations. The command changes the running routing table; I used Netplan to make the configuration persistent. See the [ip-route manual](https://man7.org/linux/man-pages/man8/ip-route.8.html).
+This directs lab traffic to OPNsense’s family-side address. The more specific `/24` route takes precedence over the default route for those destinations.
+
+>[!important]
+You should also be sure to configure any FW rules in order to allow the forwarding host, in this case `phy-home-srv-ubnt-tsr-01` / `bulletproof`  to pass through this traffic.
+
+The command changes the running routing table; I used Netplan to make the configuration persistent. See the [ip-route manual](https://man7.org/linux/man-pages/man8/ip-route.8.html).
 
 ## Saving it with Netplan
 
@@ -98,7 +115,7 @@ sudo netplan try
 
 `netplan try` lets me confirm the configuration while connected remotely and is designed to roll it back if I do not confirm within the timeout. See the [Netplan test-command documentation](https://netplan.readthedocs.io/en/stable/netplan-try/).
 
-## Testing
+## More testing
 
 The local checks were:
 
@@ -107,13 +124,13 @@ ip route get 192.168.20.21
 ping -c 4 192.168.20.21
 ```
 
-The route lookup should include:
+The route lookup should include something like:
 
 ```
 192.168.20.21 via 192.168.1.4 dev wlp2s0 src 192.168.1.2
 ```
 
-That checks route selection. Ping checks reachability if the destination permits ICMP; opening a known service, such as `https://192.168.20.21:8006`, checks actual service access.
+That checks route selection. Ping checks reachability if the destination permits ICMP; opening a known service, such as `https://192.168.20.21:8006`, checks actual service access for me (Proxmox within the Rose LAN)
 
 After applying the configuration, connectivity appeared to work. I saved the route for future starts, though I have not yet documented a reboot test or a separate remote Tailscale test.
 

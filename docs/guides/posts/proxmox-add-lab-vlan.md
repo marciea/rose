@@ -1,24 +1,37 @@
-# Runbook: Add Lab VLAN 30 to Proxmox
+---
+authors: 
+  - marciea
+date: 2026-12-15
 
-|                 |                                                                                                                                       |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **Status**      | Verified                                                                                                                              |
-| **Last tested** | 2026-12-15                                                                                                                            |
-| **Applies to**  | OPNsense on the M710q Tiny (`phy-home-srv-fw-01`), the managed switch, and Proxmox on the Bosgame P4 Plus (`phy-home-srv-pve-01`)<br> |
+---
+
+# Proxmox VLANs with a Router-on-a-stick OPNSense
+<!-- more -->
+
 ## Context
-Can be found [here](https://marciea.github.io/rose/decisions/0005-new-prospects-in-de)
 
-## Impact
+I wanted to create a separate subnet from the rose network, feared I'd have to mess around with Proxmox or something, or dedicate a whole host to doing this, vlan aware bridges slipped my mind on Proxmox.
 
-Selected guests move to Lab (`10.0.30.0/24`). Proxmox management stays on Rose at `192.168.20.20/24`, and guests with a blank VLAN tag on `vmbr0` stay on Rose. Applying bridge settings can briefly interrupt access to the node.
+## Environment
 
-## Problem
+### Router
 
-Wanted to create a separate subnet from the rose network, feared I'd have to mess around with Proxmox or something, or dedicate a whole host to doing this, vlan aware bridges slipped my mind on Proxmox.
+**OS**: OPNsense 26.7.10 
 
-## Fix / Solution
+**hostname**: (`phy-home-srv-fw-01.rose.internal`)
 
-1. **Switch.** Add VLAN 30 as tagged on port 1 (kisses/opnsense) and on the Bosgame port 4. Keeping VLANs 10 and 20 tagged on port 1. Keeping the Bosgame port untagged in VLAN 20 with PVID 20. Those two ports are the only VLAN 30 members needed for this setup because they connect the Lab gateway and its guests.
+### Switch
+
+TP-Link TL-SG108E
+
+---
+
+## Process
+
+>[!notice]
+>This is all in the context of *my* homelab, so in order to properly understand the movement and changes, the physical cabling is found [here](https://github.com/marciea/rose/blob/main/docs/assets/images/cabling-topology.png?raw=true) and the network topology is found [here](https://raw.githubusercontent.com/marciea/rose/refs/heads/main/docs/assets/images/logical-topology.png)
+
+1. **Switch.** Add VLAN 30 as tagged on port 1 (`kisses`/`OPNSense`) and on the Bosgame port 4. Keeping VLANs 10 and 20 tagged on port 1. Keeping the Bosgame port untagged in VLAN 20 with PVID 20. Those two ports are the only VLAN 30 members needed for this setup because they connect the Lab gateway and its guests.
 2. **OPNsense gateway.** Open **Interfaces -> Devices -> VLAN** and create tag `30` on `em0`. Under **Interfaces -> Assignments**, add the VLAN and enable it as **Lab** with static IPv4 `10.0.30.1/24`. Under **Firewall -> Rules -> Lab**, allowed the traffic Lab clients need.
 3. **DHCP.** Under **Services -> Dnsmasq DNS & DHCP -> General**, add **Lab** to the selected interfaces. Under **DHCP Ranges**, add a Lab range such as `10.0.30.2` through `10.0.30.10` and set its **Domain** to `lab.internal`.  The subnet needs its own address pool. I chose a separate DNS suffix so Lab gets `lab.internal` and Rose keeps `rose.internal`.
 4. **UnboundDNS**. Under **Services** -> **UnboundDNS** -> **General** -> **Network Interface** -> Adding the LAB interface.
