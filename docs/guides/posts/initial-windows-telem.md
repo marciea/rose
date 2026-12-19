@@ -10,7 +10,7 @@ date: 2026-10-22
 
 **Operating System**: Windows 11 Pro (10.0.26300 N/A Build 26300)
 
-**Host**: `virt-home-clt-win11-02`
+**Host**: `virt-home-clt-win-01`
 
 # Windows Telemetry
 ## Enable process-creation auditing on the Windows VM
