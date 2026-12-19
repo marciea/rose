@@ -2,6 +2,8 @@
 
 A standard set for naming and numbering for better organization across Project Rose, the idea was borrowed from [this Reddit comment on naming conventions](https://www.reddit.com/r/Proxmox/comments/192dg16/comment/kh3ps4s/).
 
+>[!Warning]
+> If you do decide to follow this naming convention for your own homelab, be sure to understand that, at least for Proxmox, this process is a bit invasive and thus requires you to do some extra steps besides going into `/etc/hostname` and `/etc/hosts` if you already have guests running on the host.
 ## Hostnames
 
 Format:
@@ -29,8 +31,7 @@ For example `phy-home-srv-pve-01`. Each segment is short, lowercase, and separat
 4. Numbers are never reused. A retired `docker-02` stays retired.
 5. A name describes the role. If the role changes, rename the host.
 
->[!danger]
-> A proxmox host that has guests installed must be done with extreme caution and a good understanding of what you're doing as a rename of a proxmox host in particular is *quite** sensitive.
+
 ### "Function codes"
 
 |Code|Meaning|
@@ -99,5 +100,3 @@ The VMID encodes the guest type and the last octet of its static IP on the Rose 
 - Links are absolute. Pages link to the published site (`https://marciea.github.io/rose/...`), and images use GitHub raw URLs so they render both on GitHub and on the site.
 - Work in progress lives in `drafts/`, outside the published docs.
 
-> [!warning]
-> Renaming a Proxmox node after install is invasive (hostname, `/etc/hosts`, and the node directory under `/etc/pve`), and worse inside a cluster and even more so if something has already been installed (e.g. A Windows or Linux VM). Renaming should be done before doing anything too important, otherwise a reinstall is probably the easiest way to get this done. YMMV.

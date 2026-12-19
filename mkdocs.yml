@@ -10,39 +10,50 @@ docs_dir: docs
 theme:
   name: material
   palette:
-    # Palette toggle for automatic mode
-    - media: "(prefers-color-scheme)"
-      toggle:
-        icon: material/brightness-auto
-        name: Switch to light mode
-
     # Palette toggle for light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: indigo
       toggle:
-        icon: material/brightness-7
+        icon: material/toggle-switch
         name: Switch to dark mode
 
     # Palette toggle for dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: black
       toggle:
-        icon: material/brightness-4
+        icon: material/toggle-switch-off-outline
         name: Switch to system preference
   logo: ./assets/images/rose.svg
   favicon: ./assets/images/lone-rose.svg
 
   features:
     - navigation.sections
+    - navigation.instant
+    - navigation.instant.prefetch
     - navigation.indexes
     - navigation.top
+    - navigation.tabs
+    - navigation.tabs.sticky
     - search.highlight
     - content.code.copy
     - toc.follow
+    - navigation.top
 
 plugins:
   - search
   - callouts
+  - blog:
+      blog_dir: blog
+      blog_toc: true
+      post_date_format: full
+      archive: false
+  - blog:
+      blog_dir: guides
+      blog_toc: true
+      post_date_format: full
+      archive: false
 
 markdown_extensions:
   - admonition
@@ -60,7 +71,8 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
-  - Home: index.md
+  - Home:
+      - index.md
   - Architecture:
       - IP plan: architecture/ip-plan.md
       - Remote access: architecture/remote-access.md
@@ -70,14 +82,7 @@ nav:
       - Hosts: inventory/hosts.md
       - Network gear: inventory/network-gear.md
   - Guides:
-      - Tailscale subnet router: guides/tailscale-subnet-router.md
-      - Monitor brightness on Fedora Sway: guides/fedora-sway-monitor-brightness.md
-  - Runbooks:
-      - runbooks/index.md
-      - OPNsense GUI unreachable after VLAN cutover: runbooks/opnsense-gui-unreachable-vlan-cutover.md
-      - eMMC wear check: runbooks/emmc-wear-check.md
-      - Proxmox add lab vlan: runbooks/proxmox-add-lab-vlan.md
-      - Runbook template: runbooks/template.md
+      - guides/index.md
   - Decisions:
       - decisions/index.md
       - 0001 OPNsense over pfSense: decisions/0001-opnsense-over-pfsense.md
@@ -87,5 +92,5 @@ nav:
       - 0005 New prospects in DE: decisions/0005-new-prospects-in-de.md
   - Standards:
       - Naming conventions: standards/naming-conventions.md
-  - Work log:
-      - work-log/index.md
+  - Work-log:
+      - blog/index.md

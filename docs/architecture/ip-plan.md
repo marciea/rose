@@ -1,15 +1,18 @@
-[Current logical network topology](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.png?raw=true)
+---
+authors: 
+  - marciea
+date: 2026-10-22
+---
 
->[!NOTE]
->This has yet to account for the new VLAN (possibly several) that will exist, [see](https://marciea.github.io/rose/runbooks/proxmox-add-lab-vlan/)
-
-# Home network
+# IP-Plan
+![Current logical network topology](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.png?raw=true) 
+## Home network
 
 > **192.168.1.0/24**
 
-## DHCP reservation
+### DHCP reservation
 
-> This table has ranges for IPs that have been taken out of the automatic DHCP pool.
+This table has ranges for IPs that have been taken out of the automatic DHCP pool.
 
 | Range     | Purpose                     |
 | --------- | --------------------------- |
@@ -25,28 +28,25 @@
 | .4                   | `kisses`      | `phy-home-srv-fw-01`       | ThinkCentre M710q Tiny   |
 | .10                  | `Halos`       | `Halos`                    | MacBook Pro 16" (M1 Max) |
 | .11                  | `Venom`       | `Venom`                    | Custom PC                |
-
-## Restrictions
-
-> Because my ISP-provided router does not support VLAN creation, as well as the fact that project rose is in its early stages as of 2026-10-26 19:58, there are no layered protections and the network is considerably flatter than it probably ought to be.
-
 ### Current protections
 
-- FW rule for blocking LAN -> WAN (not internet-restricting)
-    - This is to prevent any management interfaces from being interacted with from the Rose network (e.g. router and switch management page).
-        
+- FW rule for blocking LAN -> WAN + LAB +FW rule for blocking LAB -> WAN + LAN
+   - This is to prevent any management interfaces from being interacted with from the Rose or Lab network (e.g. router and switch management page).
 - Separate IoT network
-    - A symptom of activating the 6GHz band, but works great anyway.
-        
-> More complex isolation will likely be introduced if my intentions for this home lab necessitate it (e.g. malware analysis).
+  - A symptom of activating the 6GHz band, but works great anyway.
+  
+>[!note] 
+>More complex isolation will likely be introduced if my intentions for this home lab necessitate it (e.g. malware analysis).
 
 ---
 
-# Rose network
+## Rose network
 
 >192.168.20.0/24
 
-## Rose network categories
+### Rose network categories
+
+Because of possible sizing of the network I felt that there needed to be the introduction of "categories".
 
 | Address/range | Purpose                                        | Example                                              |
 | ------------- | ---------------------------------------------- | ---------------------------------------------------- |
@@ -65,21 +65,27 @@
 
 | Network (IP) Address | Nickname   | Hostname              | Hardware                     |
 | -------------------- | ---------- | --------------------- | ---------------------------- |
-| .1                   | `kisses`   | `phy-home-srv-fw-01`  | ThinkCentre M710q Tiny       |
-| .20                  | `wolves`   | `phy-home-srv-pve-01` | Bosgame P4 Plus mini PC      |
-| .21                  | `beers`    | `phy-home-srv-pve-02` | ThinkCentre M70q Tiny (11DU) |
-| .22                  | `oceans`   | `phy-home-srv-pve-03` | ThinkCentre 720s (SFF)       |
-| .23                  | `Doldrums` | Doldrums (undecided)  | Acer Aspire TC-885           |
-# Lab network
+| `.1`                 | `kisses`   | `phy-home-srv-fw-01`  | ThinkCentre M710q Tiny       |
+| `.20`                | `wolves`   | `phy-home-srv-pve-01` | Bosgame P4 Plus mini PC      |
+| `.21`                | `beers`    | `phy-home-srv-pve-02` | ThinkCentre M70q Tiny (11DU) |
+| `.22`                | `oceans`   | `phy-home-srv-pve-03` | ThinkCentre 720s (SFF)       |
+| `.23`                | `Doldrums` | Doldrums (undecided)  | Acer Aspire TC-885           |
+
+---
+
+## Lab network
+
 > 10.0.30.0/24
 
-## Lab network categories
-> None need established so far, fairly small amount of guests that need to be ran in this environment. At most one machine per category
+### Lab network categories
 
+None need established so far, fairly small amount of guests that need to be ran in this environment. At most one machine per category if anything so it does not really matter *to me*. Although if service monitoring becomes something down the line, then It might be a possibility.
 
 ### Allocated
 
-| Network (IP) Address | Nickname | Hostname of guest      | Hardware                                        |
-| -------------------- | -------- | ---------------------- | ----------------------------------------------- |
-| .2                   | N/A      | `virt-home-clt-win-01` | Bosgame P4 Plus mini PC / `phy-home-srv-pve-01` |
-
+| Network (IP) Address | Nickname | Hostname of guest         | Hardware                                        |
+| -------------------- | -------- | ------------------------- | ----------------------------------------------- |
+| `.2`                 | N/A      | `virt-home-clt-win-01`    | Bosgame P4 Plus mini PC / `phy-home-srv-pve-01` |
+| `.3`                 | N/A      | `virt-home-srv-ubnt-01`   | Bosgame P4 Plus mini PC / `phy-home-srv-pve-01` |
+| `.4`                 | N/A      | `virt-home-atk-parrot-01` | Bosgame P4 Plus mini PC / `phy-home-srv-pve-01` |
+| `.5`                 | N/A      | `virt-home-srv-ubnt-02`   | Bosgame P4 Plus mini PC / `phy-home-srv-pve-01` |

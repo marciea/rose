@@ -1,4 +1,10 @@
+---
+authors: 
+  - marciea
+date: 2026-10-22
+---
 # External monitor brightness on Fedora Sway (DDC/CI)
+<!-- more -->
 
 ## Background
 >I needed a way to control my external desktop monitor's brightness directly from my Sway Fedora Spin , using Fn keys (F1/F2). Because I am on a desktop rather than a laptop `brightnessctl` or `light` won't work because they rely on laptop-specific kernel backlight drivers, this is the default that comes with the Fedora Sway spin so I can't rely on it. Instead, desktop monitors require the DDC/CI protocol to change physical hardware settings over display cables (HDMI/DisplayPort) (urgh, switched back to Windows anyway because I could not be bothered with the instability of remoting into a Sway machine, although I probably could've just switched over to something like KDE, I'd rather have a strong Windows machine, and virtualize a linux machine than the other way around.)
