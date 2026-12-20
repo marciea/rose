@@ -1,18 +1,19 @@
 ---
 authors: 
   - marciea
-date: 2026-10-22
+date: 2026-12-16
+
 ---
-# Initial Windows Telemetry
+
+# Basic Windows Telemetry
 <!-- more -->
-
 ## Environment
-
-**Operating System**: Windows 11 Pro (10.0.26300 N/A Build 26300)
 
 **Host**: `virt-home-clt-win-01`
 
-# Windows Telemetry
+**OS**: Windows 11 Pro (10.0.26300 N/A Build 26300)
+
+
 ## Enable process-creation auditing on the Windows VM
 
 On virt-home-clt-win-11-01, in order to view process creation on a standalone machine
@@ -20,8 +21,6 @@ On virt-home-clt-win-11-01, in order to view process creation on a standalone ma
 This will create event ID 4688 to help track user activity and understand generally how the device is being used.
 
 **Environment:** virt-home-clt-win-11-01 - Windows 11 pro (10.0.26300 N/A Build 26300),  after snapshot of "pre-telemetry".
-
-**Prediction:** much more verbosity in terms of process creation however awareness that this is not the limitation to the amount of things that could potentially be tracked , as processes can be started (such as `Powershell.exe` ) however command line auditing is not enabled so that limits command line visibility.
 
 **Steps:**
 1. `secpol.msc` -> Advanced Audit Policy Configuration -> System Audit Policies – Local Group Policy Object -> Detailed Tracking -> Audit Process Creation -> Success and Failure 
@@ -193,3 +192,20 @@ w32tm /config /manualpeerlist:"<OPNsense LAB IP>" /syncfromflags:manual /update
 
 w32tm /resync
 ```
+
+## Disabling protections
+
+Some protections need to be disabled in order to use less novel/basic attacks (like using meterpreter) and not be protected by Windows Defender so we may detect and take a look at alerts, this is the same reason we also disable protections from the Elastic Defend integration.
+
+### First
+
+Windows Security -> Virus and Threat Protection -> Turn off "Tamper protection"
+
+### Second
+
+Terminal -> `gpedit.msc` -> Administrative Templates -> Windows Components -> Microsoft Defender Antivirus -> Enable "Turn off Microsoft Defender Antivirus"
+
+### Third
+Administrative Templates -> Windows Components -> Microsoft Defender Antivirus -> Real-time protection -> Enable "Turn off real-time protection" -> Enable "Turn on behavior monitoring"
+
+
