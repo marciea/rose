@@ -12,10 +12,12 @@ date: 2026-12-16
 
 **OS**: Ubuntu 24.04.05 LTS (Noble Numbat)
 
+## Configuration
+
 The Linux VM records every program execution (auditd), authentication (`auth.log` and journald)
 
 After OS install: 
-```shell
+```bash
 sudo timedatectl set-timezone UTC
 sudo apt -y update && sudo apt -y upgrade
 sudo apt install -y openssh-server audid audispd-plugins curl
@@ -32,15 +34,15 @@ Snapshot: `pre-telemetry`
 
 
 Check if auditd is running
-```shell
+```bash
 systemctl status auditd
 sudo auditctl -l      # "No rules" should show
 ```
 
-Entered root shell using `sudo -i`
+Entered root bash using `sudo -i`
 
 Made `/etc/audi/rules.d/10-exec.rules`
-```shell
+```bash
 ## Record execve calls associated with logged-in user accounts
 ## for both 64-bit and 32-bit system-call tables
 -a always,exit -F arch=b64 -S execve -F auid>=1000 -F auid!=unset -k exec
@@ -60,7 +62,7 @@ The rules can still generate substantial log volume, depending on how often thos
 
 ### Testing
 
-```shell
+```bash
 whoami
 sudo ausearch -k exec -i -ts recent | tail -n 40     # -i makes numeric fields readable
 sudo ausearch -k exec -ts recent --raw | tail -n 10  # the raw form 

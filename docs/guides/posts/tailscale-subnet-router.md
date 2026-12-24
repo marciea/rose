@@ -31,7 +31,7 @@ flowchart LR
 ## Setup
 I checked bulletproof’s addresses and routing table:
 
-```shell
+```bash
 ip -4 addr show
 ip route
 ```
@@ -48,7 +48,7 @@ The command for adding the route immediately but **temporarily** (for testing!) 
 >[!important]
 >Be sure to replace the IPs seen here with what may be applicable to you, in order to fully understand which IPs to place where, check [my network diagram](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.png?raw=true) and see how you should configure your devices. 
 
-```shell
+```bash
 sudo ip route replace 192.168.20.0/24 via 192.168.1.4 dev wlp2s0
 ```
 
@@ -63,7 +63,7 @@ The command changes the running routing table; I used Netplan to make the config
 
 `nmcli` was unavailable on bulletproof, so I checked its existing Netplan configuration:
 
-```shell
+```bash
 ls /etc/netplan
 sudo netplan get network.renderer
 #=>null, meaning I did not have something like `networkd` or `NetworkManager` as a provider so I needed to modify my already existing netplan to include routes. I could not for the life of me remember that I had this setup, since I had just set it and forget it, documentation!
@@ -72,7 +72,7 @@ sudo cat /etc/netplan/00-installer-config.yaml
 
 I backed up the file before editing:
 
-```shell
+```bash
 sudo cp /etc/netplan/00-installer-config.yaml /etc/netplan/00-installer-config.yaml.bak
 sudo nvim /etc/netplan/00-installer-config.yaml
 ```
@@ -119,7 +119,7 @@ sudo netplan try
 
 The local checks were:
 
-```shell
+```bash
 ip route get 192.168.20.21
 ping -c 4 192.168.20.21
 ```
@@ -138,7 +138,7 @@ After applying the configuration, connectivity appeared to work. I saved the rou
 
 The local route gives bulletproof a path into the lab. To offer that path to my other Tailscale devices for the remote connections, the advertisement is:
 
-```shell
+```bash
 sudo tailscale set --advertise-routes=192.168.20.0/24
 ```
 >[!note]
@@ -147,7 +147,7 @@ sudo tailscale set --advertise-routes=192.168.20.0/24
 >[!info]
 >If say, you were to already have a advertised route on an already existing Tailscale subnet router, you can simply override it with the above command, or if you choose to change your mind and not use this feature, the below command should rid of any advertised routes.
 
-```shell
+```bash
 sudo tailscale set --advertise-routes=''
 ```
 
