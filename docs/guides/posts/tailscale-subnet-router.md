@@ -55,7 +55,7 @@ sudo ip route replace 192.168.20.0/24 via 192.168.1.4 dev wlp2s0
 This directs lab traffic to OPNsense’s family-side address. The more specific `/24` route takes precedence over the default route for those destinations.
 
 >[!important]
-You should also be sure to configure any FW rules in order to allow the forwarding host, in this case `phy-home-srv-ubnt-tsr-01` / `bulletproof`  to pass through this traffic.
+>You should also be sure to configure any FW rules in order to allow the forwarding host, in this case `phy-home-srv-ubnt-tsr-01` / `bulletproof`  to pass through this traffic.
 
 The command changes the running routing table; I used Netplan to make the configuration persistent. See the [ip-route manual](https://man7.org/linux/man-pages/man8/ip-route.8.html).
 

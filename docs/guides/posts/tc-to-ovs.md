@@ -10,7 +10,7 @@ date: 2026-12-23
 
 I had already gotten zeek traffic monitoring working using `tc`, a VLAN-aware Linux bridge (`vmbr0`) and a second, isolated bridge (`vmbr99`). I then came across Open vSwitch (OVS) and realized I could configure port mirroring directly on the virtual switch. My first thought was, why didn't I look this up sooner?!
 <!-- more -->
-![angry-fed-up-gif](https://github.com/marciea/rose/blob/main/docs/assets/images/angry-fed-up-gif?raw=true)
+![angry-fed-up-gif](https://github.com/marciea/rose/blob/main/docs/assets/images/angry-fed-up-gif.gif?raw=true)
 >[!note]
 >See the code comments for the reasoning behind the commands. I'm running these as root on the Proxmox host unless specified otherwise. I've shortened some of the outputs to the parts relevant to the migration.
 
