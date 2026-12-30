@@ -17,12 +17,12 @@ My homelab for learning networking, cybersecurity and infrastructure, with a bit
 | Wolves      | `phy-home-srv-pve-01`      | Primary Proxmox hypervisor                    |
 | Beers       | `phy-home-srv-pve-02`      | Secondary Proxmox hypervisor                  |
 | Oceans      | `phy-home-srv-pve-03`      | Personal services such as Forgejo and Wiki.js |
-| Bulletproof | `phy-home-srv-ubnt-tsr-01` | Tailscale subnet router                       |
+| Podracing | `phy-home-srv-ubnt-tsr-01` | Tailscale subnet router                       |
 | Halos       | `phy-home-clt-mac-01`      | Daily machine and admin workstation           |
 
 Full hardware details are in [Hosts](https://marciea.github.io/rose/inventory/hosts/), and the naming scheme is in [Naming conventions](https://marciea.github.io/rose/standards/naming-conventions/).
 
-![Logical network topology](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.png?raw=true)
+![Logical network topology](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.gif?raw=true)
 
 ## What is where
 

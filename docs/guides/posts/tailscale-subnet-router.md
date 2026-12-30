@@ -46,7 +46,7 @@ Its routing table had a default route through `192.168.1.1`, but no specific rou
 
 The command for adding the route immediately but **temporarily** (for testing!) was:
 >[!important]
->Be sure to replace the IPs seen here with what may be applicable to you, in order to fully understand which IPs to place where, check [my network diagram](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.png?raw=true) and see how you should configure your devices. 
+>Be sure to replace the IPs seen here with what may be applicable to you, in order to fully understand which IPs to place where, check [my network diagram](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.gif?raw=true) and see how you should configure your devices. 
 
 ```bash
 sudo ip route replace 192.168.20.0/24 via 192.168.1.4 dev wlp2s0
@@ -66,7 +66,9 @@ The command changes the running routing table; I used Netplan to make the config
 ```bash
 ls /etc/netplan
 sudo netplan get network.renderer
-#=>null, meaning I did not have something like `networkd` or `NetworkManager` as a provider so I needed to modify my already existing netplan to include routes. I could not for the life of me remember that I had this setup, since I had just set it and forget it, documentation!
+#=>null, meaning I did not have something like `networkd` or `NetworkManager` as a provider
+# so I needed to modify my already existing netplan to include routes. I could not for the 
+# life of me remember that I had this setup, since I had just set it and forget it, documentation!
 sudo cat /etc/netplan/00-installer-config.yaml
 ```
 
@@ -87,7 +89,7 @@ I added the following beneath `dhcp4: true`, at the same indentation level:
 
 The interface section now follows this structure, with my actual Wi-Fi credentials retained locally:
 
-```
+```text
 network:
   version: 2
   wifis:
@@ -154,12 +156,12 @@ sudo tailscale set --advertise-routes=''
 
 Common issues that can prevent this setup from happening, for me it was not but you may experience this. I kept the devices names as they are to serve as a frame of reference. Make sure that:
 
-- IP forwarding is enabled on bulletproof and its firewall permits forwarding.
-- The lab route is approved in the Tailscale admin console.
-- My Tailscale access policy allows the required lab services.
-- The connecting client accepts subnet routes. Linux clients need `sudo tailscale set --accept-routes`; macOS and Windows accept them by default.
+- [ ] [IP forwarding](https://tailscale.com/docs/features/subnet-routers?tab=linux#enable-ip-forwarding) is enabled on bulletproof and its firewall permits forwarding.
+- [ ] The route is approved in the Tailscale admin console.
+- [ ] The Tailscale access policy allows the required lab services.
+- [ ] The connecting client accepts subnet routes. Linux clients need `sudo tailscale set --accept-routes`; macOS and Windows accept them by default.
 
-These are separate requirements from the local route. The [Tailscale subnet-router guide](https://tailscale.com/docs/features/subnet-routers) covers advertisement, approval, access policies, and client settings.
+These are separate requirements from the local route. The [Tailscale subnet-router guide](https://tailscale.com/docs/features/subnet-routers) covers advertisement, approval, access policies, and client settings and other exceptions in case your machine does not follow particular requirements, make sure to read it in order to cover all bases.
 
 ## SNAT
 
