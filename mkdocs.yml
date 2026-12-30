@@ -44,6 +44,7 @@ theme:
 plugins:
   - search
   - callouts
+  - social
   - blog:
       blog_dir: work-log
       blog_toc: true
@@ -62,13 +63,21 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.highlight:
+      linenums: true
       anchor_linenums: true
+      pygments_lang_class: true
+      auto_title: true
   - pymdownx.inlinehilite
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: false
+      clickable_checkbox: true
+  - pymdownx.tabbed: 
+      alternate_style: true
 
 nav:
   - Home:

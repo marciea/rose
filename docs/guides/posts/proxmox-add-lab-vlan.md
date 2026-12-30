@@ -29,7 +29,7 @@ TP-Link TL-SG108E
 ## Process
 
 >[!notice]
->This is all in the context of *my* homelab, so in order to properly understand the movement and changes, the physical cabling is found [here](https://github.com/marciea/rose/blob/main/docs/assets/images/cabling-topology.png?raw=true) and the network topology is found [here](https://raw.githubusercontent.com/marciea/rose/refs/heads/main/docs/assets/images/logical-topology.png)
+>This is all in the context of *my* homelab, so in order to properly understand the movement and changes, the physical cabling is found [here](https://github.com/marciea/rose/blob/main/docs/assets/images/cabling-topology.png?raw=true) and the network topology is found [here](https://raw.githubusercontent.com/marciea/rose/refs/heads/main/docs/assets/images/logical-topology.gif)
 
 1. **Switch.** Add VLAN 30 as tagged on port 1 (`kisses`/`OPNSense`) and on the Bosgame port 4. Keeping VLANs 10 and 20 tagged on port 1. Keeping the Bosgame port untagged in VLAN 20 with PVID 20. Those two ports are the only VLAN 30 members needed for this setup because they connect the Lab gateway and its guests.
 2. **OPNsense gateway.** Open **Interfaces -> Devices -> VLAN** and create tag `30` on `em0`. Under **Interfaces -> Assignments**, add the VLAN and enable it as **Lab** with static IPv4 `10.0.30.1/24`. Under **Firewall -> Rules -> Lab**, allowed the traffic Lab clients need.

@@ -93,7 +93,7 @@ The VMID encodes the guest type and the last octet of its static IP on the Rose 
 | Firewall aliases | Refer to hosts by their conventional name, and check the address against the IP plan before applying |
 ## Repository conventions
 
-- Files and folders are lowercase kebab-case: `ip-plan.md`, `cabling-topology.png`.
+- Files and folders are lowercase kebab-case: `ip-plan.md`, `cabling-topology.gif`.
 - Runbooks are named for the system and the symptom
 - Decision records are numbered: `0001-opnsense-over-pfsense.md`.
 - Images go in `docs/assets/images/`.
