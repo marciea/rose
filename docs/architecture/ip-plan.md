@@ -7,8 +7,6 @@ date: 2026-10-22
 # IP-Plan
 ![Current logical network topology](https://github.com/marciea/rose/blob/main/docs/assets/images/logical-topology.gif?raw=true) 
 
-![meow](../assets/images/logical-topology.gif)
-
 ## Home network
 
 > **192.168.1.0/24**
